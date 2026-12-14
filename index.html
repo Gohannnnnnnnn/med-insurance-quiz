@@ -55,6 +55,7 @@ dialog::backdrop{background:#152c31a0}.panel{padding:18px}.panel h2{font-size:1.
 .grid button{border:1px solid var(--edge);background:var(--page);border-radius:8px;font-size:.88rem;padding:2px}.grid button[aria-current=true]{background:var(--green);color:white}.grid button.seen:not([aria-current=true]){background:var(--tint);color:var(--green)}
 @media(min-width:600px){.shell{padding-left:20px;padding-right:20px}.card{padding:20px 25px 23px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111e21;--paper:#192a2d;--ink:#eaf5f1;--sub:#aec6c5;--edge:#3d5858;--green:#93d1bd;--tint:#223f3b;--wrong:#482a29}.primary,.nav button:last-child:not(:disabled),.grid button[aria-current=true]{color:#12332a}.opt{background:#203234}.answer{background:#223a35;border-color:#446e61;color:#d7eee5}}
+.study-links{display:flex;align-items:center;gap:8px;margin-top:14px}.study-links>*{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;color:var(--green);font-weight:650}.study-links span{background:var(--tint)}.study-links a{background:var(--paper);text-underline-offset:3px}.study-links a:focus-visible{outline:3px solid var(--green)}
 </style>
 <title>医保竞赛 · 随身题库</title>
 </head>
@@ -64,6 +65,7 @@ dialog::backdrop{background:#152c31a0}.panel{padding:18px}.panel h2{font-size:1.
     <div class="identity"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADZklEQVR4nO3csXUUMRSG0TGHStwARZjYmQ+JY4dUQEgFhHTAISOGIuiIYBMH/n08ZsZ6T7q3Amn1jdDOCl9dP9xv8JR3owdAXeIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDqL3owdwir/fvo8ewkt9+PwwegjR1WR/h7RRFo/VTGSeOJpm8Vi1RCY5c0xQxlZvFjPEUe0z/R+l5tI+jlKf5iHqzKh9HJyndxx1HrJjFZlX7zg4VeM4ijxeJ6kwu8ZxcDZxEImDSBxE4iASB1GD+xx3tzejh7Co0nHIYqyicciigopnDmUUUS4OZdRRKw5llFIrDkopFIdto5qi31bOM+SGd4Xf31+hys7xNtvGqLv/1f7PwQtVieMNjF2hjn0sFAd7iYNooTjGngo7nkkXimMbt0Idy9gW/CrbdJ2GWGvnYBdxEImDSBxE4iASB5E4iMRBJA6i5d6QnvrT+WSvX9faOc6+VNHx0sYzForjbVZupj4WioO9xEG0UBxvc1qc6Uy6UBzb+Ss3Uxnbgl9lJ1u/U621c7CLOIjEQSQOInEQiYNIHETiIBIH0XJvSA/5SX2R16xr7RxHXbaY6dLGMxaK49gVXaGPheJgL3EQLRTHsafIFc6kC8WxHbeiK5SxLfhVdpF1PcRaOwe7iINIHETiIBIHkTiIxEEkDiJxEImDSBxE4iBqHMfX3z9GD+FEFW6aNY6Ds/WOY9bNo8K2sXWPg1O1j2O+zaPItrFNEMc2Vx91ytjmiGObpY9SZWwz3SG99PHl46fRA3mNallczBPHRbtEamZxMVscFzX/lfn568/oIewzyZmDM4iDSBxE4iASB1GVONqd5PfqOMEqcVBQoTg6Plsv1HRqheKgmlpxNH3Cntd3UrXi2Dp/lE9qPZ1ycWzNP9DHuk/k6vrhfvQYorvbm9FDeKXuWVyUjuOiVyJzZHHRIA5GqXjmoAhxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgfRPxlPk4eAdzwqAAAAAElFTkSuQmCC" width="43" height="43" alt=""><div><h1>医保竞赛</h1><p>随身题库</p></div></div>
     <button type="button" id="open" class="quiet">题目目录</button>
   </header>
+  <nav class="study-links" aria-label="学习模式"><span aria-current="page">原题刷题</span><a href="review.html">简答速记</a></nav>
   <section class="tracker" aria-label="学习进度">
     <div class="counts"><span id="scope">全部题目</span><span id="position"></span></div>
     <progress id="progress" aria-label="当前题目进度"></progress>
