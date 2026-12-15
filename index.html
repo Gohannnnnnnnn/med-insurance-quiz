@@ -256,15 +256,20 @@ const searchIndex=cards.map(c=>({
 function searchCards(raw){
  const query=String(raw??'').normalize('NFKC').trim().slice(0,100);
  const byNumber=query.match(/^(?:(单选|多选|判断|简答|案例(?:分析)?|计算)\s*(?:题)?\s*)?(?:原题\s*|第\s*)?(\d+)\s*(?:题|号)?$/);
- if(byNumber){
+ if(byNumber && query!==byNumber[2]){
   const kind=byNumber[1]?searchKinds.indexOf(byNumber[1].replace('分析','')):-1;
   return cards.filter(c=>c.number===Number(byNumber[2])&&(kind<0||c.kind===kind));
  }
  const words=query.split(/\s+/).map(normalizeQuery).filter(Boolean);
  if(!words.length)return [];
+ const terms=words.map(w=>({
+  matches:/^\d+$/.test(w)?text=>new RegExp('(?:^|[^0-9])'+w+'(?![0-9])').test(text):text=>text.includes(w)
+ }));
+ const bareNumber=byNumber?Number(byNumber[2]):null;
  return searchIndex.map(({c,prompt,topic,extra})=>{
-  const rank=words.map(w=>prompt.includes(w)?8:topic.includes(w)?4:extra.includes(w)?2:0);
-  return {c,score:rank.every(Boolean)?rank.reduce((a,b)=>a+b,0):0};
+  const rank=terms.map(({matches})=>matches(prompt)?8:matches(topic)?4:matches(extra)?2:0);
+  const score=rank.every(Boolean)?rank.reduce((a,b)=>a+b,0):0;
+  return {c,score:score+(bareNumber===c.number?16:0)};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.c);
 }
 function jumpToQuestion(id,focus=true){
